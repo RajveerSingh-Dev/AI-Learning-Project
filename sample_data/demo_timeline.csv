@@ -1,0 +1,7 @@
+id,timestamp_utc,source,actor_pkg,target,severity,raw_line,is_correlated
+demo-1,2026-12-18T08:10:25Z,apk_install,com.example.syncservice,com.example.syncservice,medium,PackageInstaller: install completed,False
+demo-2,2026-12-18T08:11:25Z,permission_grant,com.example.syncservice,android.permission.READ_SMS,high,PermissionController: READ_SMS granted,False
+demo-3,2026-12-18T08:12:25Z,process_start,com.example.syncservice,com.example.syncservice,medium,ActivityManager: process started,False
+demo-4,2026-12-18T08:14:25Z,network_dns,com.example.syncservice,telemetry.sync-update.example,critical,DnsResolver query telemetry.sync-update.example,True
+demo-5,2026-12-18T08:15:25Z,network_http,com.example.syncservice,198.51.100.42,critical,NetworkMonitor: http://telemetry.sync-update.example/gate,True
+demo-6,2026-12-18T08:16:25Z,sms_event,com.example.syncservice,inbound SMS read,high,SmsManager: inbox queried,False

@@ -1,0 +1,108 @@
+{
+  "package_name": "com.example.syncservice",
+  "version_name": "2.4.1",
+  "min_sdk": 23,
+  "target_sdk": 33,
+  "filename": "synthetic_syncservice.apk",
+  "sha256": "c93a0f27d94119a3f45c63f0c484bedbc1b562de95df89d11ade51",
+  "risk_score": 90,
+  "permissions": [
+    "android.permission.READ_SMS",
+    "android.permission.RECEIVE_SMS",
+    "android.permission.READ_CALL_LOG",
+    "android.permission.READ_CONTACTS",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.BIND_ACCESSIBILITY_SERVICE",
+    "android.permission.SYSTEM_ALERT_WINDOW",
+    "android.permission.REQUEST_INSTALL_PACKAGES"
+  ],
+  "high_risk_permissions": [
+    "android.permission.READ_SMS",
+    "android.permission.RECEIVE_SMS",
+    "android.permission.READ_CALL_LOG",
+    "android.permission.READ_CONTACTS",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.BIND_ACCESSIBILITY_SERVICE",
+    "android.permission.SYSTEM_ALERT_WINDOW",
+    "android.permission.REQUEST_INSTALL_PACKAGES"
+  ],
+  "components": [
+    {
+      "type": "receiver",
+      "name": "com.example.BootReceiver",
+      "exported": true
+    },
+    {
+      "type": "service",
+      "name": "com.example.AccessibilityService",
+      "exported": false
+    }
+  ],
+  "boot_receiver": true,
+  "api_calls": [
+    "DexClassLoader",
+    "SmsManager",
+    "MediaRecorder"
+  ],
+  "certificate": {
+    "subject": "CN=Sync Service, O=Mobile Tools",
+    "issuer": "CN=Sync Service, O=Mobile Tools",
+    "serial_number": "04:A8:77:1C",
+    "valid_from": "2025-01-01",
+    "valid_to": "2030-01-01",
+    "sha256_fingerprint": "9F:2A:7D:11:EE:80:43:AF",
+    "self_signed": true
+  },
+  "iocs": [
+    {
+      "type": "domain",
+      "value": "telemetry.sync-update.example",
+      "severity": "high",
+      "category": "embedded endpoint",
+      "source_location": "classes.dex strings"
+    },
+    {
+      "type": "ip",
+      "value": "198.51.100.42",
+      "severity": "high",
+      "category": "embedded endpoint",
+      "source_location": "classes.dex strings"
+    },
+    {
+      "type": "url",
+      "value": "http://telemetry.sync-update.example/gate",
+      "severity": "high",
+      "category": "cleartext C2",
+      "source_location": "classes.dex strings"
+    }
+  ],
+  "risk_hits": [
+    {
+      "rule": "Accessibility + overlay",
+      "points": 25,
+      "explanation": "Screen access and overlay capability."
+    },
+    {
+      "rule": "Sensitive collection + persistence",
+      "points": 20,
+      "explanation": "SMS, call logs, contacts, and boot receiver."
+    },
+    {
+      "rule": "Self-signed certificate",
+      "points": 10,
+      "explanation": "Self-signed signing certificate."
+    },
+    {
+      "rule": "Dynamic code loading",
+      "points": 15,
+      "explanation": "DexClassLoader detected."
+    },
+    {
+      "rule": "Direct endpoint / cleartext URL",
+      "points": 15,
+      "explanation": "Hardcoded IP and HTTP endpoint."
+    }
+  ]
+}

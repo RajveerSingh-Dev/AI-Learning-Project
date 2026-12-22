@@ -1,0 +1,62 @@
+[
+  {
+    "id": "demo-1",
+    "timestamp_utc": "2026-12-18T08:10:25Z",
+    "source": "apk_install",
+    "actor_pkg": "com.example.syncservice",
+    "target": "com.example.syncservice",
+    "severity": "medium",
+    "raw_line": "PackageInstaller: install completed",
+    "is_correlated": false
+  },
+  {
+    "id": "demo-2",
+    "timestamp_utc": "2026-12-18T08:11:25Z",
+    "source": "permission_grant",
+    "actor_pkg": "com.example.syncservice",
+    "target": "android.permission.READ_SMS",
+    "severity": "high",
+    "raw_line": "PermissionController: READ_SMS granted",
+    "is_correlated": false
+  },
+  {
+    "id": "demo-3",
+    "timestamp_utc": "2026-12-18T08:12:25Z",
+    "source": "process_start",
+    "actor_pkg": "com.example.syncservice",
+    "target": "com.example.syncservice",
+    "severity": "medium",
+    "raw_line": "ActivityManager: process started",
+    "is_correlated": false
+  },
+  {
+    "id": "demo-4",
+    "timestamp_utc": "2026-12-18T08:14:25Z",
+    "source": "network_dns",
+    "actor_pkg": "com.example.syncservice",
+    "target": "telemetry.sync-update.example",
+    "severity": "critical",
+    "raw_line": "DnsResolver query telemetry.sync-update.example",
+    "is_correlated": true
+  },
+  {
+    "id": "demo-5",
+    "timestamp_utc": "2026-12-18T08:15:25Z",
+    "source": "network_http",
+    "actor_pkg": "com.example.syncservice",
+    "target": "198.51.100.42",
+    "severity": "critical",
+    "raw_line": "NetworkMonitor: http://telemetry.sync-update.example/gate",
+    "is_correlated": true
+  },
+  {
+    "id": "demo-6",
+    "timestamp_utc": "2026-12-18T08:16:25Z",
+    "source": "sms_event",
+    "actor_pkg": "com.example.syncservice",
+    "target": "inbound SMS read",
+    "severity": "high",
+    "raw_line": "SmsManager: inbox queried",
+    "is_correlated": false
+  }
+]
